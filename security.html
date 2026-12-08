@@ -1,0 +1,22 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:;  base-uri 'none'; form-action 'none'"><title>セキュリティ・データ管理 | EVENT LOTTERY</title><link rel="icon" type="image/png" href="brand-icon.png"><link rel="apple-touch-icon" href="brand-icon.png"><link rel="stylesheet" href="style.css?v=1.5.1"><script defer src="page-theme.js?v=1.5.1"></script></head><body><header><div class="official-brand"><span class="official-brand-plate"><img src="brand-logo.png" alt="EVENT LOTTERY" width="1200" height="400"></span><small>UNOFFICIAL / VRCHAT EVENT TOOL · by capricornus🐇</small></div><a href="index.html">管理画面へ戻る</a></header><main class="legalMain"><article class="panel"><h1>セキュリティ・データ管理ガイド</h1><p>v1.5.1｜capricornus🐇｜2026年12月8日</p><h2>1. 暗号化・ロック</h2><p>設定画面から有効化。12文字以上の長く固有のパスフレーズを用い、パスワード管理ツール等に安全に保管してください。鍵はPBKDF2-SHA256（60万回、ランダム16バイトsalt）で生成し、AES-256-GCM（保存ごとにランダム12バイトIV）を使います。暗号化は任意で初期OFF。パスフレーズはサーバーに送信されず、再発行できません。テーマ種類のみ平文メタデータです。暗号化有効時、説明ページにはプリセットの配色を使用し、解除中の管理画面のみカスタム配色を復元します。</p><p>同じURL・ブラウザで利用してください。暗号化後は旧版に戻さないでください。暗号化保存中は完了を待ち、端末やブラウザを閉じないでください。自動ロックはページ動作中に限られ、端末スリープやブラウザによるタイマー停止で遅れることがあります。共有端末は避け、OSの画面ロックと専用ブラウザプロファイルを利用してください。同じオリジン上の悪意あるコードや解除中のメモリ取得には対抗できません。専用オリジンがより強い分離策です。</p><h2>2. バックアップと削除</h2><p>暗号化バックアップは保存データとは別のパスフレーズを設定できます。定期的に復元テストを行ってください。復元は全データを置き換えます。保存期限は開催日基準で、期限切れ削除は確認後に実行します。一括削除は識別IDの完全一致を全イベントに適用します。改名・別ID・別アカウントは自動判定しないため、別途確認してください。過去履歴の削除により落選優遇が変わります。元のフォーム、出力ファイル、旧バックアップ、端末の同期コピーは別途削除が必要です。</p><p>集計CSVは結果ごとの人数だけを出力します。抽選実施レポートも応募者の識別情報を除外しますが、少人数集計では再識別に注意してください。操作記録は最大500件／開催で古い記録から切り捨てます。個人の特定を避けるため、手動変更は変更前後の状態のみ記録します。旧版の過去操作は復元できません。第三者証明ではありません。</p><h2>3. 漏えい等が疑われた場合</h2><ol><li>公開リンク、共有ファイル、アクセス権を確認し、必要に応じて共有を停止。疑わしい端末・アプリの利用を中断します。</li><li>発覚日時、対象情報、人数、原因、外部流出の可能性を記録し、証拠を安全に保全します。個人情報を公開Issue等に投稿しないでください。</li><li>各イベント主催者が責任者を決め、影響範囲を確認し、パスフレーズやアクセス権の変更など再発防止を実施します。</li><li>法令に定める報告対象に該当する場合、速やかに個人情報保護委員会への報告と本人への通知を行います。判断・期限は最新の公式案内で確認してください。</li><li>ツールの不具合が疑われる場合、BOOTHのショップメッセージへ個人情報を除いた状況を連絡してください。</li></ol><p><a href="https://www.ppc.go.jp/personalinfo/legal/leakAction/">個人情報保護委員会：漏えい等の対応</a></p><h2>4. Xキャンペーン応募条件テンプレート</h2><p>以下は運営者が実際の条件に合わせて編集する例です。</p><pre class="template">イベント名：[イベント名]
+参加費：無料
+応募期間：[開始・締切日時／JST]
+対象ポスト：[URL]
+フォロー条件：[必須／任意優遇／なし]
+リポスト条件：[必須／任意優遇／なし]
+確認日時：[日時]
+優遇方法：[加算値・倍率上限・落選優遇との関係]
+応募はお一人1回。複数アカウントによる応募は当選資格を失います。繰り返しの投稿・リポストによる優遇は禁止。
+非公開アカウント等で確認できない場合の扱い：[明記]
+当選連絡・補欠・辞退の扱い：[明記]
+個人情報の利用目的・保存期間・問い合わせ：[明記]
+本イベントはVRChat・Xによる公認または協賛ではありません。</pre><p><a href="https://help.x.com/ja/rules-and-policies/x-contest-rules">Xのキャンペーンガイドライン</a>と最新の利用条件を確認してください。</p><h2>5. Googleフォーム用の説明文テンプレート</h2><pre class="template">管理主体：[イベント主催者名]
+取得項目：VRChat表示名・識別ID、必要な場合のみX ID・確認情報。
+利用目的：応募受付、重複防止、抽選、当選連絡、事前に案内した過去応募履歴に基づく優遇。
+保存先：Googleフォームおよび運営者のブラウザ・必要なバックアップ。
+保存期間：[具体的な期間・削除日]
+閲覧者：[担当運営者・必要な権限のある者]
+第三者提供：[実際の有無・条件を記載]
+問い合わせ・開示等の請求先：[連絡先]
+任意項目と必須項目、不回答の場合の取扱い：[明記]
+本説明を確認のうえ応募してください。</pre><p>フォームの自動メール収集設定等も確認し、不要な情報を取得しないでください。</p><h2>6. GitHubアカウントの安全管理</h2><ul><li>二要素認証またはパスキーを利用し、復旧コードを安全に保管する。</li><li>不要なOAuthアプリ、トークン、SSH鍵、共同編集者を定期的に見直す。</li><li>公開前に変更差分を確認し、利用可能であればブランチ保護を設定する。</li><li>PagesのHTTPSを有効にする。実際の応募データ、パスフレーズ、バックアップをコミットしない。</li><li>同一オリジン上で公開している他サイトも安全に保つ。</li></ul><p><a href="https://docs.github.com/ja/authentication/authenticating-with-a-passkey/about-passkeys">GitHub：パスキーについて</a> ／ <a href="https://docs.github.com/ja/authentication/securing-your-account-with-two-factor-authentication-2fa">二要素認証</a></p><h2>7. 監査と免責</h2><p>本ガイドは一般的な運用上の注意事項です。法令適合性や脆弱性の不存在を保証しません。必要に応じて弁護士・セキュリティ専門家へ相談してください。</p><p><a href="terms.html">利用規約</a> ／ <a href="privacy.html">プライバシーポリシー</a> ／ <a href="guide.html">操作ガイド</a></p></article></main></body></html>

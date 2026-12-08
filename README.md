@@ -1,4 +1,8 @@
-# EVENT LOTTERY — v1.5 X Entry Edition
+EVENT LOTTERY v1.5.1 Security & Privacy Edition
+
+更新：任意の暗号化、暗号化バックアップ、自動ロック、全開催一括削除、期限管理、集計CSV、抽選レポート。旧版の保存キーを維持。更新前にバックアップを保存し、暗号化後は旧版へ戻さない。security.html を参照。独立監査・法的認証は未実施。
+
+# EVENT LOTTERY — v1.5.1 Security & Privacy Edition
 
 ![EVENT LOTTERY](brand-logo.png)
 
