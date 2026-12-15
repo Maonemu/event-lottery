@@ -10,7 +10,7 @@ function xConfig(raw){if(raw===undefined)return xDefaults();if(!raw||typeof raw!
 function xGuest(raw){if(raw===undefined)return {handle:'',follow:'unknown',repost:'unknown'};if(!raw||typeof raw!=='object'||typeof raw.handle!=='string'||!X_STATES.includes(raw.follow)||!X_STATES.includes(raw.repost))throw Error('X応募情報が不正です');let handle=xHandle(raw.handle);if(handle===null||!handle&&(raw.follow!=='unknown'||raw.repost!=='unknown'))throw Error('X応募情報が不正です');return {handle,follow:raw.follow,repost:raw.repost}}
 function xOn(e,s){return s?.final&&typeof s.xFinalEnabled==='boolean'?s.xFinalEnabled:e?.xEnabled===true}
 function xVisible(e){return e?.xEnabled===true}
-function xEligible(e,s,g){if(g.status==='辞退')return false;if(!xOn(e,s))return true;let c=s.xConfig||xDefaults(),x=g.x||xGuest();return ['follow','repost'].every(k=>c[k]!=='required'||!!x.handle&&x[k]==='yes')}
+function xEligible(e,s,g){if(g.status==='辞退'||g.castExcluded===true)return false;if(!xOn(e,s))return true;let c=s.xConfig||xDefaults(),x=g.x||xGuest();return ['follow','repost'].every(k=>c[k]!=='required'||!!x.handle&&x[k]==='yes')}
 function xWeight(e,s,g,h){let w=weight(h,s.settings);if(!xOn(e,s))return w;let c=s.xConfig||xDefaults(),x=g.x||xGuest();for(const k of ['follow','repost'])if(c[k]==='bonus'&&x.handle&&x[k]==='yes')w+=c[k+'Bonus'];return Math.min(s.settings.cap,w)}
 function xClassification(e,s,g){let c=s.xConfig||xDefaults(),x=g.x||xGuest();let modes=['follow','repost'].filter(k=>c[k]!=='off');if(!modes.length)return 'none';if(modes.some(k=>x[k]==='no'))return 'no';if(!x.handle||modes.some(k=>x[k]==='unknown'))return 'unknown';return 'yes'}
 function xDuplicate(s,handle,except){return !!handle&&s.guests.some(g=>g!==except&&g.x?.handle===handle)}
