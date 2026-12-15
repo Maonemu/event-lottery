@@ -10,7 +10,7 @@ const SecurityBoot={raw:null,text:null,ctx:null,busy:false,failed:false};
  }else SecurityBoot.text=SecurityBoot.raw;
  pass.value='';pass.hidden=true;unlock.hidden=true;status.textContent='読み込み中…';
  let loadError=null;const capture=e=>{loadError=e.error||Error(e.message||'スクリプトの実行エラー')};window.addEventListener('error',capture);
- for(const file of ['multi-core.js','x-entry.js','x-ui.js','app.js','management.js','custom.js','security-ui.js','multi-ui.js'])await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src=file+'?v=1.6';s.onload=()=>loadError?reject(loadError):resolve();s.onerror=()=>reject(Error(file+' の読み込み失敗'));document.head.append(s)});
+ for(const file of ['multi-core.js','cast-core.js','x-entry.js','x-ui.js','app.js','management.js','custom.js','security-ui.js','multi-ui.js','cast-ui.js'])await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src=file+'?v=1.6.1';s.onload=()=>loadError?reject(loadError):resolve();s.onerror=()=>reject(Error(file+' の読み込み失敗'));document.head.append(s)});
  window.removeEventListener('error',capture);if(!SecurityBoot.ready)throw Error('アプリの初期化に失敗しました');SecurityBoot.text=null;gate.hidden=true;app.inert=false;app.hidden=false;
  }catch(e){SecurityBoot.text=null;SecurityBoot.ctx=null;SecurityBoot.failed=true;status.textContent='読み込みを停止しました。保存データは変更していません。 '+e.message;pass.hidden=true;unlock.hidden=true}
 })();
